@@ -6,7 +6,6 @@
  *   C(correctStatement, wrongStatement, explanation)                – "Which statement is correct?"
  * IDs are generated as d<day>-<n>; only APPEND new questions to keep progress stable.
  */
-(function () {
   const S = (q, c, w, e) => ({ type: "single", q, correct: [c], wrong: w, explain: e });
   const M = (q, c, w, e) => ({ type: "multi", q, correct: c, wrong: w, explain: e });
   const T = (q, v, e) => ({ type: "tf", q, value: v, explain: e });
@@ -549,5 +548,4 @@
       out.push({ id, day: +day, type: item.type, q: item.q, options, answer, explain: item.explain });
     });
   });
-  window.LIUK_QUESTIONS = out;
-})();
+export const QUESTIONS = out;

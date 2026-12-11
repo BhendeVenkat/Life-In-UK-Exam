@@ -3,7 +3,7 @@
  * "Life in the United Kingdom: A Guide for New Residents" (3rd edition).
  * Each section: id, title, body (HTML), facts (key facts to memorise).
  */
-window.LIUK_DAYS = [
+export const DAYS = [
   {
     day: 1,
     title: "Values, Principles & What is the UK",
@@ -975,7 +975,7 @@ window.LIUK_DAYS = [
   }
 ];
 
-window.LIUK_TOPICS = {
+export const TOPICS = {
   1: "Values & the UK",
   2: "History I (to 1688)",
   3: "History II (1707–present)",

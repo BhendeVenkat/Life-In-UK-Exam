@@ -1,7 +1,7 @@
 # Life in the UK – 5-Day Course & Exam Trainer
 
-A self-contained web app to prepare for the **Life in the UK test** (24 questions, 45 minutes, pass mark 18/24).
-No build step, no server, no dependencies – progress is saved in the browser (localStorage).
+A React web app to prepare for the **Life in the UK test** (24 questions, 45 minutes, pass mark 18/24).
+Built with React + Vite on Node.js. No backend – progress is saved in the browser (localStorage), so it works offline once loaded and on any phone.
 
 ## Course structure
 
@@ -31,14 +31,35 @@ Dashboard and Progress pages show: reading progress, day-check scores, mastery a
 3. 95% of the bank mastered
 4. **24/24 on the last 3 mock exams**
 
-## Run it
-Open `index.html` in a browser – that's it. Or serve the folder (e.g. `python3 -m http.server`) or enable GitHub Pages on the repository.
+## Learn & memorise
+- **Memory tips on every reading day** – mnemonics for the hardest facts (e.g. Henry VIII's wives: *"Divorced, beheaded, died; divorced, beheaded, survived"*; the five Giant Evils: *"Wise Doctors Ignore Silly Ideas"*).
+- **Learn page** – 9 study techniques (active recall, spaced repetition, memory palace, chunking, interleaving…), a study plan, exam-day technique, every mnemonic and a colour-coded history timeline.
+- **Flashcards** – flip cards by chapter or "only not-mastered"; *Knew it / Didn't know* feeds the same spaced-repetition stats.
+- **Revision sheet** – every key fact on one printable page.
+
+## Run it locally
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # content validation + logic unit tests
+npm run build      # production build in dist/
+```
+
+## Deploy to GitHub Pages
+`.github/workflows/deploy.yml` tests, builds and publishes `dist/` on every push.
+One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**
+(Pages on a private repository needs a paid GitHub plan; on the free plan make the repository public first).
+The site is then at `https://<user>.github.io/Life-In-UK-Exam/`.
 
 Settings let you set an exam date (countdown), export/import progress as JSON, unlock everything, or reset.
 
-## Content
-- `js/content.js` – 5 days / 36 reading sections with key facts
-- `js/questions.js` – 504 questions with explanations (append-only: IDs are positional)
-- `tests/validate.js` – checks the bank's integrity (`node tests/validate.js`)
+## Project layout
+- `src/data/content.js` – 5 days / 36 reading sections with key facts
+- `src/data/questions.js` – 504 questions with explanations (append-only: IDs are positional)
+- `src/data/techniques.js` – study techniques, per-day mnemonics, history timeline
+- `src/logic.js` – pure course logic (unlocking, spaced repetition, mock selection, scoring, readiness)
+- `src/store.js` – localStorage-backed store and hash router
+- `src/pages/*` – Home, Day, Practice, Quiz, Results, Stats, Learn, Flashcards, Settings/Revise
+- `tests/` – data validation and `node:test` unit tests
 
 Notes and questions follow the chapters of the official handbook *Life in the United Kingdom: A Guide for New Residents* (3rd edition); reading the handbook alongside is recommended. No course can guarantee a result.
