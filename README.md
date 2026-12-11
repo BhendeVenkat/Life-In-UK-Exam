@@ -55,7 +55,7 @@ Settings let you set an exam date (countdown), export/import progress as JSON, u
 
 ## Project layout
 - `src/data/content.js` – 5 days / 36 reading sections with key facts
-- `src/data/questions.js` – 504 questions with explanations (append-only: IDs are positional)
+- `src/data/questions.js` – 704 questions with explanations (append-only: IDs are positional)
 - `src/data/techniques.js` – study techniques, per-day mnemonics, history timeline
 - `src/logic.js` – pure course logic (unlocking, spaced repetition, mock selection, scoring, readiness)
 - `src/store.js` – localStorage-backed store and hash router
